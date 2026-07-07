@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bomba Infladora de Balões 2 Bicos</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+body{
+  background:#fff7fb;
+  color:#222;
+}
+.topo{
+  background:linear-gradient(90deg,#ff2f92,#ff8a00);
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  font-size:15px;
+}
+header{
+  padding:18px;
+  background:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px #0001;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-weight:900;
+  font-size:20px;
+  color:#ff2f92;
+}
+header a{
+  background:#16b85f;
+  color:white;
+  padding:11px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.hero{
+  max-width:1150px;
+  margin:auto;
+  padding:35px 18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+.badge{
+  display:inline-block;
+  background:#ffe1ef;
+  color:#d60069;
+  padding:8px 14px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+h1{
+  font-size:42px;
+  line-height:1.1;
+  margin-bottom:16px;
+}
+.sub{
+  font-size:18px;
+  color:#444;
+  line-height:1.5;
+}
+.preco-box{
+  margin:20px 0;
+  background:#fff;
+  border:2px dashed #16b85f;
+  padding:18px;
+  border-radius:18px;
+}
+.de{
+  color:#888;
+  text-decoration:line-through;
+  font-size:18px;
+}
+.por{
+  color:#0ca84f;
+  font-size:44px;
+  font-weight:900;
+}
+.pix{
+  font-size:14px;
+  color:#444;
+}
+.btn{
+  display:inline-block;
+  width:100%;
+  background:#16b85f;
+  color:white;
+  padding:17px;
+  border-radius:14px;
+  text-align:center;
+  font-size:20px;
+  text-decoration:none;
+  font-weight:900;
+  box-shadow:0 5px 0 #0b7c3b;
+}
+.btn:active{
+  transform:translateY(4px);
+  box-shadow:none;
+}
+.video-card{
+  background:#fff;
+  border-radius:22px;
+  padding:12px;
+  box-shadow:0 8px 30px #0002;
+}
+video{
+  width:100%;
+  border-radius:18px;
+  display:block;
+}
+.audio{
+  width:100%;
+  border:none;
+  margin-top:10px;
+  padding:13px;
+  border-radius:12px;
+  background:#222;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+.beneficios{
+  max-width:1150px;
+  margin:10px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.beneficio{
+  background:#fff;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 4px 16px #0001;
+  text-align:center;
+}
+.beneficio span{
+  font-size:32px;
+}
+.beneficio h3{
+  margin:8px 0;
+  font-size:16px;
+}
+.section{
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+}
+.bloco{
+  background:#fff;
+  padding:28px;
+  border-radius:24px;
+  box-shadow:0 8px 25px #0001;
+}
+.titulo{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:22px;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.item{
+  background:#fff7fb;
+  padding:18px;
+  border-radius:16px;
+  border-left:5px solid #ff2f92;
+}
+.item h3{
+  margin-bottom:8px;
+}
+.comparacao{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.antes,.depois{
+  padding:20px;
+  border-radius:18px;
+}
+.antes{
+  background:#fff0f0;
+}
+.depois{
+  background:#eefff5;
+}
+.antes h3{
+  color:#c70000;
+}
+.depois h3{
+  color:#0ca84f;
+}
+ul{
+  padding-left:20px;
+  line-height:1.8;
+}
+.reviews{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.review{
+  background:#fff;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 4px 16px #0001;
+}
+.perfil{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.perfil img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.stars{
+  color:#ffc400;
+  margin-bottom:8px;
+}
+.cta-final{
+  text-align:center;
+  background:linear-gradient(135deg,#ff2f92,#ff8a00);
+  color:white;
+}
+.cta-final .por{
+  color:white;
+}
+.cta-final .btn{
+  background:#fff;
+  color:#16a050;
+  box-shadow:0 5px 0 #ddd;
+}
+.fixo{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#fff;
+  padding:10px;
+  box-shadow:0 -4px 18px #0002;
+  display:none;
+  z-index:20;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:#777;
+  font-size:13px;
+}
+@media(max-width:850px){
+  header .logo{font-size:17px}
+  header a{font-size:13px;padding:9px 13px}
+  .hero{
+    grid-template-columns:1fr;
+    padding-top:25px;
+  }
+  h1{
+    font-size:31px;
+  }
+  .beneficios{
+    grid-template-columns:1fr 1fr;
+  }
+  .grid2,.comparacao,.reviews{
+    grid-template-columns:1fr;
+  }
+  .fixo{
+    display:block;
+  }
+  body{
+    padding-bottom:75px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topo">
+  Oferta especial por tempo limitado — Bomba de Balão por R$ 98,89
+</div>
+
+<header>
+  <div class="logo">Balão Fácil</div>
+  <a href="https://pay.kaiross.com.br/95kTq3D6RUP8">Comprar agora</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="badge">Mais agilidade para suas festas</span>
+    <h1>Encha balões em segundos sem esforço</h1>
+    <p class="sub">
+      A Bomba Infladora Elétrica 2 Bicos é ideal para quem quer decorar festas,
+      eventos e lojas com muito mais rapidez e praticidade.
+    </p>
+
+    <div class="preco-box">
+      <div class="de">De R$ 149,90</div>
+      <div class="por">R$ 98,89</div>
+      <div class="pix">Promoção disponível enquanto durar o estoque.</div>
+    </div>
+
+    <a class="btn" href="https://pay.kaiross.com.br/95kTq3D6RUP8">
+      Quero comprar com desconto
+    </a>
+  </div>
+
+  <div class="video-card">
+    <video id="videoProduto" autoplay muted loop playsinline>
+      <source src="https://i.imgur.com/kldr6o2.mp4" type="video/mp4">
+    </video>
+    <button class="audio" onclick="audioVideo()">🔇 Ativar áudio</button>
+  </div>
+</section>
+
+<section class="beneficios">
+  <div class="beneficio">
+    <span>🎈</span>
+    <h3>2 Bicos</h3>
+    <p>Infla até dois balões ao mesmo tempo.</p>
+  </div>
+  <div class="beneficio">
+    <span>⚡</span>
+    <h3>600W</h3>
+    <p>Potência para inflar com rapidez.</p>
+  </div>
+  <div class="beneficio">
+    <span>👜</span>
+    <h3>Leve</h3>
+    <p>Fácil de transportar para eventos.</p>
+  </div>
+  <div class="beneficio">
+    <span>✅</span>
+    <h3>Prática</h3>
+    <p>Uso simples, rápido e sem complicação.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="bloco">
+    <h2 class="titulo">Por que essa bomba facilita tanto?</h2>
+
+    <div class="grid2">
+      <div class="item">
+        <h3>Inflagem rápida</h3>
+        <p>Chega de perder tempo enchendo balão manualmente. Ela infla em poucos segundos.</p>
+      </div>
+
+      <div class="item">
+        <h3>Ideal para grandes quantidades</h3>
+        <p>Perfeita para quem trabalha com decoração ou precisa preparar muitos balões.</p>
+      </div>
+
+      <div class="item">
+        <h3>Compacta e leve</h3>
+        <p>Você pode levar para festas, lojas, eventos ou usar em casa sem ocupar espaço.</p>
+      </div>
+
+      <div class="item">
+        <h3>Fácil de usar</h3>
+        <p>Basta encaixar o balão no bico e pressionar. Simples e rápido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="bloco">
+    <h2 class="titulo">Antes e depois</h2>
+
+    <div class="comparacao">
+      <div class="antes">
+        <h3>Sem a bomba</h3>
+        <ul>
+          <li>Cansaço ao encher muitos balões;</li>
+          <li>Muito tempo perdido;</li>
+          <li>Dificuldade em decorar rápido;</li>
+          <li>Menos produtividade.</li>
+        </ul>
+      </div>
+
+      <div class="depois">
+        <h3>Com a bomba</h3>
+        <ul>
+          <li>Balões cheios em segundos;</li>
+          <li>Mais rapidez na decoração;</li>
+          <li>Ideal para festas e eventos;</li>
+          <li>Muito mais praticidade.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="bloco">
+    <h2 class="titulo">Especificações</h2>
+
+    <div class="grid2">
+      <div class="item"><strong>Potência:</strong> 600W</div>
+      <div class="item"><strong>Voltagem:</strong> 220V</div>
+      <div class="item"><strong>Bicos:</strong> 2 bicos de inflagem</div>
+      <div class="item"><strong>Uso:</strong> Balões de látex e similares</div>
+      <div class="item"><strong>Design:</strong> Compacto e leve</div>
+      <div class="item"><strong>Indicação:</strong> Festas, eventos e lojas</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="bloco">
+    <h2 class="titulo">Avaliações de clientes</h2>
+
+    <div class="reviews">
+      <div class="review">
+        <div class="perfil">
+          <img src="https://randomuser.me/api/portraits/women/12.jpg">
+          <strong>Juliana A.</strong>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>Comprei para montar a decoração do aniversário do meu filho. Ajudou muito, principalmente pela rapidez.</p>
+      </div>
+
+      <div class="review">
+        <div class="perfil">
+          <img src="https://randomuser.me/api/portraits/men/45.jpg">
+          <strong>André P.</strong>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>Uso para pequenos eventos e facilita demais. Produto leve, prático e bem fácil de usar.</p>
+      </div>
+
+      <div class="review">
+        <div class="perfil">
+          <img src="https://randomuser.me/api/portraits/women/66.jpg">
+          <strong>Patrícia M.</strong>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>Antes eu demorava muito enchendo balão. Agora consigo preparar tudo bem mais rápido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="bloco cta-final">
+    <h2 class="titulo">Leve mais praticidade para suas festas</h2>
+    <p>Garanta sua Bomba Infladora Elétrica 2 Bicos 220V com preço promocional.</p>
+    <br>
+    <div class="por">R$ 98,89</div>
+    <br>
+    <a class="btn" href="https://pay.kaiross.com.br/95kTq3D6RUP8">
+      Finalizar compra
+    </a>
+  </div>
+</section>
+
+<div class="fixo">
+  <a class="btn" href="https://pay.kaiross.com.br/95kTq3D6RUP8">
+    Comprar por R$ 98,89
+  </a>
+</div>
+
+<footer>
+  Compra realizada em ambiente seguro. Produto sujeito à disponibilidade de estoque.
+</footer>
+
+<script>
+const video = document.getElementById("videoProduto");
+const botaoAudio = document.querySelector(".audio");
+
+function audioVideo(){
+  video.muted = !video.muted;
+
+  if(video.muted){
+    botaoAudio.innerHTML = "🔇 Ativar áudio";
+  }else{
+    botaoAudio.innerHTML = "🔊 Desativar áudio";
+    video.play();
+  }
+}
+</script>
+
+</body>
+</html>
